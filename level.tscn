@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cwmtn4dwa7aw5"]
 
+[ext_resource type="Script" uid="uid://du34uiqf62pue" path="res://Main.gd" id="1_fedht"]
 [ext_resource type="Texture2D" uid="uid://cr5knfuhsrxb5" path="res://graphics/PH_tausta.png" id="1_u52ul"]
 [ext_resource type="Texture2D" uid="uid://ddnj8eotllr2s" path="res://graphics/PH_pata.png" id="2_n6hdu"]
 [ext_resource type="Texture2D" uid="uid://cfokqmjacavor" path="res://graphics/PH_pullo.png" id="2_oi3di"]
@@ -7,7 +8,15 @@
 [ext_resource type="Script" uid="uid://m0ompixfyyuk" path="res://pata.gd" id="3_km5ld"]
 [ext_resource type="Script" uid="uid://dift8x21v4jax" path="res://varjoPullo.gd" id="4_0b4ue"]
 [ext_resource type="Script" uid="uid://broq0cruq8wkq" path="res://pata_area.gd" id="4_i2t4f"]
+[ext_resource type="Texture2D" uid="uid://c22xfshat04q3" path="res://Väliaikaista grafiikkaa/hehehehaa.png" id="7_aicyk"]
+[ext_resource type="Texture2D" uid="uid://dg7gnw3cdlxgt" path="res://Väliaikaista grafiikkaa/images.jpg" id="8_2orkt"]
+[ext_resource type="Script" uid="uid://drk88qwhqvc0w" path="res://tooltip.gd" id="8_8b0r0"]
+[ext_resource type="Script" uid="uid://na2e26r1ldb7" path="res://rapukäsi.gd" id="8_8cye3"]
 [ext_resource type="Script" uid="uid://bhoi806hycbm6" path="res://eye_score.gd" id="8_km5ld"]
+[ext_resource type="Script" uid="uid://dgbnhx8a64ei3" path="res://tooltip_2.gd" id="9_h6smj"]
+[ext_resource type="AudioStream" uid="uid://cwy6vu2g7xpea" path="res://Audio/New_Project-4.mp3" id="9_i2t4f"]
+[ext_resource type="Texture2D" uid="uid://yj607b3r8nc4" path="res://Väliaikaista grafiikkaa/8fe105d81b637623d9acaaf38b200082.jpg" id="12_4c15r"]
+[ext_resource type="Script" uid="uid://dp7hfblwhxq3c" path="res://restart_nappi.gd" id="13_ait7k"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vif43"]
 radius = 375.71
@@ -24,7 +33,8 @@ shadow_size = 5
 shadow_color = Color(0.10980392, 0.10980392, 0.10980392, 0.69411767)
 shadow_offset = Vector2(2, 3)
 
-[node name="Node2D" type="Node2D" unique_id=1902956949]
+[node name="Main" type="Node2D" unique_id=1902956949]
+script = ExtResource("1_fedht")
 
 [node name="Tausta" type="Sprite2D" parent="." unique_id=1677039923]
 position = Vector2(568, 317)
@@ -102,7 +112,49 @@ metadata/_edit_use_anchors_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Varjopullo1/StaticBody2D" unique_id=1745328830]
 shape = SubResource("CapsuleShape2D_vif43")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1472583147]
+[node name="Node2D" type="Node2D" parent="." unique_id=1855012531]
+
+[node name="tooltip2" type="Sprite2D" parent="Node2D" unique_id=374852165]
+visible = false
+position = Vector2(315, 69)
+scale = Vector2(0.07760417, 0.09027778)
+texture = ExtResource("7_aicyk")
+script = ExtResource("9_h6smj")
+
+[node name="Varjo tooltip2" type="Sprite2D" parent="Node2D/tooltip2" unique_id=1860968946]
+position = Vector2(5708.456, -88.61537)
+texture = ExtResource("7_aicyk")
+
+[node name="Tooltip" type="Sprite2D" parent="Node2D" unique_id=489624965]
+visible = false
+position = Vector2(183.00002, 70)
+scale = Vector2(0.09166667, 0.08805557)
+texture = ExtResource("7_aicyk")
+script = ExtResource("8_8b0r0")
+
+[node name="Varjo tooltip" type="Sprite2D" parent="Node2D/Tooltip" unique_id=152394776]
+position = Vector2(8847.272, -181.70343)
+scale = Vector2(0.86024314, 0.9861111)
+texture = ExtResource("7_aicyk")
+
+[node name="Restart" type="Sprite2D" parent="." unique_id=1285063827]
+position = Vector2(1125.5001, 620.5)
+scale = Vector2(0.08288039, 0.08016307)
+texture = ExtResource("12_4c15r")
+
+[node name="Restart nappi" type="Button" parent="Restart" unique_id=137534443]
+offset_left = -353.81003
+offset_top = -316.96213
+offset_right = 381.23563
+offset_bottom = 332.9208
+script = ExtResource("13_ait7k")
+
+[node name="Rapukäsi" type="Sprite2D" parent="." unique_id=820875669]
+visible = false
+position = Vector2(-171, 270.00003)
+scale = Vector2(0.11504425, 0.07964602)
+texture = ExtResource("8_2orkt")
+script = ExtResource("8_8cye3")
 
 [node name="Eye_score" type="Label" parent="." unique_id=1111794219]
 unique_name_in_owner = true
@@ -128,10 +180,21 @@ offset_bottom = 23.0
 offset_right = 40.0
 offset_bottom = 23.0
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1472583147]
+stream = ExtResource("9_i2t4f")
+volume_db = -22.229
+autoplay = true
+parameters/looping = true
+
 [connection signal="body_entered" from="Pata/Pata_area" to="Pata/Pata_area" method="_on_body_entered"]
 [connection signal="button_down" from="Pullo/Button" to="Pullo" method="_on_button_button_down"]
 [connection signal="button_up" from="Pullo/Button" to="Pullo" method="_on_button_button_up"]
+[connection signal="mouse_entered" from="Pullo/Button" to="Node2D/Tooltip" method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Pullo/Button" to="Node2D/Tooltip" method="_on_button_mouse_exited"]
 [connection signal="button_down" from="Pullo2/Button" to="Pullo2" method="_on_button_button_down"]
 [connection signal="button_up" from="Pullo2/Button" to="Pullo2" method="_on_button_button_up"]
+[connection signal="mouse_entered" from="Pullo2/Button" to="Node2D/tooltip2" method="_on_button_mouse_entered"]
+[connection signal="mouse_exited" from="Pullo2/Button" to="Node2D/tooltip2" method="_on_button_mouse_exited"]
 [connection signal="button_down" from="Varjopullo1/Button" to="Varjopullo1" method="_on_button_button_down"]
 [connection signal="button_up" from="Varjopullo1/Button" to="Varjopullo1" method="_on_button_button_up"]
+[connection signal="pressed" from="Restart/Restart nappi" to="." method="_on_restart_nappi_pressed"]
