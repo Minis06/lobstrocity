@@ -58,7 +58,7 @@ offset_right = 77.499985
 offset_bottom = 132.5
 metadata/_edit_use_anchors_ = true
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Pullo" unique_id=347403435]
+[node name="StaticBody2D" type="CharacterBody2D" parent="Pullo" unique_id=1995377678]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pullo/StaticBody2D" unique_id=311576011]
 shape = SubResource("CapsuleShape2D_vif43")
@@ -77,7 +77,7 @@ offset_right = 77.499985
 offset_bottom = 132.5
 metadata/_edit_use_anchors_ = true
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Pullo2" unique_id=1284147047]
+[node name="StaticBody2D" type="CharacterBody2D" parent="Pullo2" unique_id=1182786956]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pullo2/StaticBody2D" unique_id=419901483]
 shape = SubResource("CapsuleShape2D_vif43")
@@ -88,19 +88,6 @@ position = Vector2(942.9999, 119.00001)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_oi3di")
 script = ExtResource("4_0b4ue")
-
-[node name="Button" type="Button" parent="Varjopullo1" unique_id=731950872]
-self_modulate = Color(1, 1, 1, 0)
-offset_left = -80.000015
-offset_top = -99.999985
-offset_right = 77.499985
-offset_bottom = 132.5
-metadata/_edit_use_anchors_ = true
-
-[node name="StaticBody2D" type="StaticBody2D" parent="Varjopullo1" unique_id=1956502204]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Varjopullo1/StaticBody2D" unique_id=1745328830]
-shape = SubResource("CapsuleShape2D_vif43")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1472583147]
 
@@ -133,5 +120,3 @@ offset_bottom = 23.0
 [connection signal="button_up" from="Pullo/Button" to="Pullo" method="_on_button_button_up"]
 [connection signal="button_down" from="Pullo2/Button" to="Pullo2" method="_on_button_button_down"]
 [connection signal="button_up" from="Pullo2/Button" to="Pullo2" method="_on_button_button_up"]
-[connection signal="button_down" from="Varjopullo1/Button" to="Varjopullo1" method="_on_button_button_down"]
-[connection signal="button_up" from="Varjopullo1/Button" to="Varjopullo1" method="_on_button_button_up"]

@@ -12,7 +12,7 @@ extends Area2D
 
 
 func _on_body_entered(body: Node2D) -> void:
-	print(body.name)
+	print ("body in area")
 	%Pata.Eye += body.Eye
 	%Eye_score.text = str(%Pata.Eye)
 	body.queue_free()
