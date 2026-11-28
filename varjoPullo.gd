@@ -7,5 +7,5 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if %Pullo.dragging: 
-		position.x = 1000 - get_global_mouse_position().x
+		position.x = 1152 - get_global_mouse_position().x
 		position.y = get_global_mouse_position().y
