@@ -2,6 +2,7 @@ extends Sprite2D
 
 var dragging = false 
 var startPos = Vector2(0,0)
+var Eye = 2
 
 func _ready():
 	startPos = position 

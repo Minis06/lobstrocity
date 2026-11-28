@@ -1,17 +1,47 @@
 [gd_scene format=3 uid="uid://cwmtn4dwa7aw5"]
 
 [ext_resource type="Texture2D" uid="uid://cr5knfuhsrxb5" path="res://graphics/PH_tausta.png" id="1_u52ul"]
+[ext_resource type="Texture2D" uid="uid://ddnj8eotllr2s" path="res://graphics/PH_pata.png" id="2_n6hdu"]
 [ext_resource type="Texture2D" uid="uid://cfokqmjacavor" path="res://graphics/PH_pullo.png" id="2_oi3di"]
 [ext_resource type="Script" uid="uid://d3fmx86r0yjbh" path="res://scripts/pullo.gd" id="3_0b4ue"]
+[ext_resource type="Script" uid="uid://m0ompixfyyuk" path="res://pata.gd" id="3_km5ld"]
 [ext_resource type="Script" uid="uid://dift8x21v4jax" path="res://varjoPullo.gd" id="4_0b4ue"]
+[ext_resource type="Script" uid="uid://broq0cruq8wkq" path="res://pata_area.gd" id="4_i2t4f"]
+[ext_resource type="Script" uid="uid://bhoi806hycbm6" path="res://eye_score.gd" id="8_km5ld"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vif43"]
+radius = 375.71
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vif43"]
+radius = 67.6
+height = 250.4
+
+[sub_resource type="LabelSettings" id="LabelSettings_i2t4f"]
+font_size = 42
+font_color = Color(0, 0, 0, 1)
+outline_size = 5
+shadow_size = 5
+shadow_color = Color(0.10980392, 0.10980392, 0.10980392, 0.69411767)
+shadow_offset = Vector2(2, 3)
 
 [node name="Node2D" type="Node2D" unique_id=1902956949]
 
 [node name="Tausta" type="Sprite2D" parent="." unique_id=1677039923]
 position = Vector2(568, 317)
 texture = ExtResource("1_u52ul")
+
+[node name="Pata" type="Sprite2D" parent="." unique_id=182579644]
+unique_name_in_owner = true
+position = Vector2(574, 564)
+scale = Vector2(0.3642163, 0.36421633)
+texture = ExtResource("2_n6hdu")
+script = ExtResource("3_km5ld")
+
+[node name="Pata_area" type="Area2D" parent="Pata" unique_id=915534484]
+script = ExtResource("4_i2t4f")
+
+[node name="Pata_collision" type="CollisionShape2D" parent="Pata/Pata_area" unique_id=2081691439]
+shape = SubResource("CircleShape2D_vif43")
 
 [node name="Pullo" type="Sprite2D" parent="." unique_id=243122687]
 unique_name_in_owner = true
@@ -31,7 +61,6 @@ metadata/_edit_use_anchors_ = true
 [node name="StaticBody2D" type="StaticBody2D" parent="Pullo" unique_id=347403435]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pullo/StaticBody2D" unique_id=311576011]
-scale = Vector2(8, 9)
 shape = SubResource("CapsuleShape2D_vif43")
 
 [node name="Pullo2" type="Sprite2D" parent="." unique_id=925985858]
@@ -51,7 +80,6 @@ metadata/_edit_use_anchors_ = true
 [node name="StaticBody2D" type="StaticBody2D" parent="Pullo2" unique_id=1284147047]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pullo2/StaticBody2D" unique_id=419901483]
-scale = Vector2(8, 9)
 shape = SubResource("CapsuleShape2D_vif43")
 
 [node name="Varjopullo1" type="Sprite2D" parent="." unique_id=700554385]
@@ -72,19 +100,35 @@ metadata/_edit_use_anchors_ = true
 [node name="StaticBody2D" type="StaticBody2D" parent="Varjopullo1" unique_id=1956502204]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Varjopullo1/StaticBody2D" unique_id=1745328830]
-scale = Vector2(8, 9)
 shape = SubResource("CapsuleShape2D_vif43")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1472583147]
 
-[node name="Numero" type="Label" parent="." unique_id=1145429462]
-offset_right = 49.0
-offset_bottom = 23.0
-text = "0"
+[node name="Eye_score" type="Label" parent="." unique_id=1111794219]
+unique_name_in_owner = true
+offset_left = 180.0
+offset_top = 571.0
+offset_right = 262.0
+offset_bottom = 629.0
+text = "hiisi"
+label_settings = SubResource("LabelSettings_i2t4f")
 horizontal_alignment = 1
 vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
+script = ExtResource("8_km5ld")
 
+[node name="Sea_score" type="Label" parent="." unique_id=845609441]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Heart_score" type="Label" parent="." unique_id=914305035]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Moon_score" type="Label" parent="." unique_id=408171861]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[connection signal="body_entered" from="Pata/Pata_area" to="Pata/Pata_area" method="_on_body_entered"]
 [connection signal="button_down" from="Pullo/Button" to="Pullo" method="_on_button_button_down"]
 [connection signal="button_up" from="Pullo/Button" to="Pullo" method="_on_button_button_up"]
 [connection signal="button_down" from="Pullo2/Button" to="Pullo2" method="_on_button_button_down"]
