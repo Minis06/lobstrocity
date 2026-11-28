@@ -1,0 +1,190 @@
+[gd_scene format=3 uid="uid://d0gt6pk3dg4pt"]
+
+[ext_resource type="Script" uid="uid://uoim2x6vc1xg" path="res://scripts/potion_1.gd" id="1_8kc51"]
+[ext_resource type="Texture2D" uid="uid://bp6ksv3gvflpc" path="res://graphics/Lobster/Fullimage.png" id="1_daaqq"]
+[ext_resource type="Texture2D" uid="uid://ddnj8eotllr2s" path="res://graphics/PH_pata.png" id="1_pnax1"]
+[ext_resource type="Script" uid="uid://d4bcw28tpceau" path="res://scripts/patapata.gd" id="2_1ixsw"]
+[ext_resource type="Texture2D" uid="uid://cfokqmjacavor" path="res://graphics/PH_pullo.png" id="2_pnax1"]
+[ext_resource type="Texture2D" uid="uid://c22xfshat04q3" path="res://Väliaikaista grafiikkaa/hehehehaa.png" id="3_daaqq"]
+[ext_resource type="Script" uid="uid://b4pnrmei3obdx" path="res://scripts/tooltip.gd" id="4_1ixsw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y26ho"]
+radius = 123.03658
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vif43"]
+radius = 28.0
+height = 100.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_o57ex"]
+font_size = 32
+font_color = Color(0, 0, 0, 1)
+outline_size = 6
+shadow_color = Color(0.11372549, 0.11372549, 0.11372549, 0.84313726)
+shadow_offset = Vector2(4, 6)
+
+[node name="Node2D" type="Node2D" unique_id=1292635637]
+
+[node name="Tausta" type="Sprite2D" parent="." unique_id=1716221496]
+position = Vector2(576, 380)
+scale = Vector2(0.36574078, 0.36574072)
+texture = ExtResource("1_daaqq")
+
+[node name="Pata" type="Area2D" parent="." unique_id=491508544]
+position = Vector2(576, 596)
+script = ExtResource("2_1ixsw")
+
+[node name="Sprite2D" type="Sprite2D" parent="Pata" unique_id=1627995599]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_pnax1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pata" unique_id=1429417111]
+position = Vector2(0, 13)
+shape = SubResource("CircleShape2D_y26ho")
+
+[node name="Pullot" type="Node2D" parent="." unique_id=1534423358]
+
+[node name="Potion1" type="CharacterBody2D" parent="Pullot" unique_id=1769102326]
+position = Vector2(777, 221)
+script = ExtResource("1_8kc51")
+
+[node name="Siirtopullo" type="CollisionShape2D" parent="Pullot/Potion1" unique_id=152367391]
+shape = SubResource("CapsuleShape2D_vif43")
+
+[node name="Taikajuoma" type="Sprite2D" parent="Pullot/Potion1/Siirtopullo" unique_id=1838902081]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_pnax1")
+
+[node name="Nappi" type="Button" parent="Pullot/Potion1/Siirtopullo" unique_id=974244342]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -29.0
+offset_top = -43.0
+offset_right = 29.0
+offset_bottom = 51.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Tooltip" type="Sprite2D" parent="Pullot/Potion1" unique_id=285531769]
+position = Vector2(-106.99999, -83.99999)
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("3_daaqq")
+script = ExtResource("4_1ixsw")
+
+[node name="Peilipullo" type="Sprite2D" parent="Pullot/Potion1" unique_id=1174183891]
+position = Vector2(-350.99997, 0)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_pnax1")
+
+[node name="Potion2" type="CharacterBody2D" parent="Pullot" unique_id=1670669974]
+position = Vector2(939, 220)
+script = ExtResource("1_8kc51")
+
+[node name="Siirtopullo" type="CollisionShape2D" parent="Pullot/Potion2" unique_id=475318035]
+shape = SubResource("CapsuleShape2D_vif43")
+
+[node name="Taikajuoma" type="Sprite2D" parent="Pullot/Potion2/Siirtopullo" unique_id=1016101100]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_pnax1")
+
+[node name="Nappi" type="Button" parent="Pullot/Potion2/Siirtopullo" unique_id=2071060392]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -29.0
+offset_top = -43.0
+offset_right = 29.0
+offset_bottom = 51.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Tooltip" type="Sprite2D" parent="Pullot/Potion2" unique_id=610379068]
+position = Vector2(-106.99999, -83.99999)
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("3_daaqq")
+script = ExtResource("4_1ixsw")
+
+[node name="Peilipullo" type="Sprite2D" parent="Pullot/Potion2" unique_id=2080210952]
+position = Vector2(-350.99997, 0)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_pnax1")
+
+[node name="Potion3" type="CharacterBody2D" parent="Pullot" unique_id=653365830]
+position = Vector2(1096, 415)
+script = ExtResource("1_8kc51")
+
+[node name="Siirtopullo" type="CollisionShape2D" parent="Pullot/Potion3" unique_id=341134104]
+shape = SubResource("CapsuleShape2D_vif43")
+
+[node name="Taikajuoma" type="Sprite2D" parent="Pullot/Potion3/Siirtopullo" unique_id=14322344]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_pnax1")
+
+[node name="Nappi" type="Button" parent="Pullot/Potion3/Siirtopullo" unique_id=624386390]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -29.0
+offset_top = -43.0
+offset_right = 29.0
+offset_bottom = 51.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Tooltip" type="Sprite2D" parent="Pullot/Potion3" unique_id=1423850051]
+position = Vector2(-106.99999, -83.99999)
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("3_daaqq")
+script = ExtResource("4_1ixsw")
+
+[node name="Peilipullo" type="Sprite2D" parent="Pullot/Potion3" unique_id=142249062]
+position = Vector2(-350.99997, 0)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_pnax1")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=391037720]
+
+[node name="Eye_label" type="Label" parent="Node2D" unique_id=729079699]
+unique_name_in_owner = true
+offset_left = 74.0
+offset_top = 548.0
+offset_right = 114.0
+offset_bottom = 571.0
+label_settings = SubResource("LabelSettings_o57ex")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sea_label" type="Label" parent="Node2D" unique_id=260773864]
+unique_name_in_owner = true
+offset_left = 222.0
+offset_top = 531.0
+offset_right = 262.0
+offset_bottom = 554.0
+label_settings = SubResource("LabelSettings_o57ex")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Heart_label" type="Label" parent="Node2D" unique_id=1588175349]
+unique_name_in_owner = true
+offset_left = 93.0
+offset_top = 602.0
+offset_right = 133.0
+offset_bottom = 625.0
+label_settings = SubResource("LabelSettings_o57ex")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Magic_label" type="Label" parent="Node2D" unique_id=1506414365]
+unique_name_in_owner = true
+offset_left = 206.0
+offset_top = 572.0
+offset_right = 246.0
+offset_bottom = 595.0
+label_settings = SubResource("LabelSettings_o57ex")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="Pata" to="Pata" method="_on_body_entered"]
+[connection signal="button_down" from="Pullot/Potion1/Siirtopullo/Nappi" to="Pullot/Potion1" method="_on_nappi_button_down"]
+[connection signal="button_up" from="Pullot/Potion1/Siirtopullo/Nappi" to="Pullot/Potion1" method="_on_nappi_button_up"]
+[connection signal="mouse_entered" from="Pullot/Potion1/Siirtopullo/Nappi" to="Pullot/Potion1/Tooltip" method="_on_nappi_mouse_entered"]
+[connection signal="mouse_exited" from="Pullot/Potion1/Siirtopullo/Nappi" to="Pullot/Potion1/Tooltip" method="_on_nappi_mouse_exited"]
+[connection signal="button_down" from="Pullot/Potion2/Siirtopullo/Nappi" to="Pullot/Potion2" method="_on_nappi_button_down"]
+[connection signal="button_up" from="Pullot/Potion2/Siirtopullo/Nappi" to="Pullot/Potion2" method="_on_nappi_button_up"]
+[connection signal="mouse_entered" from="Pullot/Potion2/Siirtopullo/Nappi" to="Pullot/Potion2/Tooltip" method="_on_nappi_mouse_entered"]
+[connection signal="mouse_exited" from="Pullot/Potion2/Siirtopullo/Nappi" to="Pullot/Potion2/Tooltip" method="_on_nappi_mouse_exited"]
+[connection signal="button_down" from="Pullot/Potion3/Siirtopullo/Nappi" to="Pullot/Potion3" method="_on_nappi_button_down"]
+[connection signal="button_up" from="Pullot/Potion3/Siirtopullo/Nappi" to="Pullot/Potion3" method="_on_nappi_button_up"]
+[connection signal="mouse_entered" from="Pullot/Potion3/Siirtopullo/Nappi" to="Pullot/Potion3/Tooltip" method="_on_nappi_mouse_entered"]
+[connection signal="mouse_exited" from="Pullot/Potion3/Siirtopullo/Nappi" to="Pullot/Potion3/Tooltip" method="_on_nappi_mouse_exited"]

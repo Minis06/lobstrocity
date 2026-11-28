@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="LOBSTROCITY"
-run/main_scene="uid://cwmtn4dwa7aw5"
+run/main_scene="uid://d0gt6pk3dg4pt"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
