@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://broq0cruq8wkq" path="res://pata_area.gd" id="4_i2t4f"]
 [ext_resource type="Texture2D" uid="uid://c22xfshat04q3" path="res://Väliaikaista grafiikkaa/hehehehaa.png" id="7_aicyk"]
 [ext_resource type="Texture2D" uid="uid://dg7gnw3cdlxgt" path="res://Väliaikaista grafiikkaa/images.jpg" id="8_2orkt"]
+[ext_resource type="Script" uid="uid://dbcwqaoyt4t4c" path="res://static_body_2d.gd" id="8_4c15r"]
 [ext_resource type="Script" uid="uid://drk88qwhqvc0w" path="res://tooltip.gd" id="8_8b0r0"]
 [ext_resource type="Script" uid="uid://na2e26r1ldb7" path="res://rapukäsi.gd" id="8_8cye3"]
 [ext_resource type="Script" uid="uid://bhoi806hycbm6" path="res://eye_score.gd" id="8_km5ld"]
@@ -68,7 +69,7 @@ offset_right = 77.499985
 offset_bottom = 132.5
 metadata/_edit_use_anchors_ = true
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Pullo" unique_id=347403435]
+[node name="StaticBody2D" type="CharacterBody2D" parent="Pullo" unique_id=361674997]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pullo/StaticBody2D" unique_id=311576011]
 shape = SubResource("CapsuleShape2D_vif43")
@@ -87,7 +88,8 @@ offset_right = 77.499985
 offset_bottom = 132.5
 metadata/_edit_use_anchors_ = true
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Pullo2" unique_id=1284147047]
+[node name="StaticBody2D" type="CharacterBody2D" parent="Pullo2" unique_id=2045751615]
+script = ExtResource("8_4c15r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pullo2/StaticBody2D" unique_id=419901483]
 shape = SubResource("CapsuleShape2D_vif43")
@@ -98,19 +100,6 @@ position = Vector2(942.9999, 119.00001)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_oi3di")
 script = ExtResource("4_0b4ue")
-
-[node name="Button" type="Button" parent="Varjopullo1" unique_id=731950872]
-self_modulate = Color(1, 1, 1, 0)
-offset_left = -80.000015
-offset_top = -99.999985
-offset_right = 77.499985
-offset_bottom = 132.5
-metadata/_edit_use_anchors_ = true
-
-[node name="StaticBody2D" type="StaticBody2D" parent="Varjopullo1" unique_id=1956502204]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Varjopullo1/StaticBody2D" unique_id=1745328830]
-shape = SubResource("CapsuleShape2D_vif43")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1855012531]
 
@@ -195,6 +184,4 @@ parameters/looping = true
 [connection signal="button_up" from="Pullo2/Button" to="Pullo2" method="_on_button_button_up"]
 [connection signal="mouse_entered" from="Pullo2/Button" to="Node2D/tooltip2" method="_on_button_mouse_entered"]
 [connection signal="mouse_exited" from="Pullo2/Button" to="Node2D/tooltip2" method="_on_button_mouse_exited"]
-[connection signal="button_down" from="Varjopullo1/Button" to="Varjopullo1" method="_on_button_button_down"]
-[connection signal="button_up" from="Varjopullo1/Button" to="Varjopullo1" method="_on_button_button_up"]
 [connection signal="pressed" from="Restart/Restart nappi" to="." method="_on_restart_nappi_pressed"]
